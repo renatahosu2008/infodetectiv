@@ -3,34 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InfoDetectiv - Quiz</title>
+  <meta name="description" content="InfoDetectiv - aplicație educativă pentru verificarea informațiilor și identificarea știrilor false.">
+  <title>InfoDetectiv – Detectivul informațiilor</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <p class="eticheta">MISIUNE DE VERIFICARE</p>
-    <h1>InfoDetectiv</h1>
-    <p>Devino un detectiv al informațiilor!</p>
+  <header class="site-header">
+    <p class="eyebrow">MISIUNE DE VERIFICARE</p>
+    <h1>🕵️ InfoDetectiv</h1>
+    <p>Învață să verifici informațiile înainte să le distribui!</p>
   </header>
 
-  <main class="card">
-    <div id="scor" aria-live="polite">⭐ Scor: 0 puncte</div>
-    <div id="progres" aria-live="polite"></div>
+  <nav class="navigation" aria-label="Meniu principal">
+    <button class="nav-button active" data-section="acasa">Acasă</button>
+    <button class="nav-button" data-section="teorie">Teorie / Help</button>
+    <button class="nav-button" data-section="quiz">Testează-te</button>
+    <button class="nav-button" data-section="clasament">Istoric scoruri</button>
+    <button class="nav-button" data-section="despre">Despre</button>
+  </nav>
 
-    <h2 id="intrebare">Ești gata să verifici știrile?</h2>
-    <div id="raspunsuri"></div>
-    <p id="mesaj" aria-live="polite"></p>
+  <main>
+    <section id="acasa" class="panel section-panel">
+      <h2>Bine ai venit, detectivule!</h2>
+      <p>InfoDetectiv te ajută să recunoști informațiile înșelătoare, să verifici sursele și să gândești critic înainte de a distribui o știre.</p>
+      <div class="level-cards">
+        <article class="level-card"><h3>🟢 Începător</h3><p>Noțiuni de bază despre verificarea informațiilor.</p><button class="start-level" data-level="usor">Începe</button></article>
+        <article class="level-card"><h3>🟡 Mediu</h3><p>Analizează surse, imagini și titluri.</p><button class="start-level" data-level="mediu">Începe</button></article>
+        <article class="level-card"><h3>🔴 Avansat</h3><p>Aplică metode de verificare în situații complexe.</p><button class="start-level" data-level="dificil">Începe</button></article>
+      </div>
+      <p class="notice">Fiecare nivel conține 5 întrebări. Un răspuns corect valorează 10 puncte.</p>
+    </section>
 
-    <button id="indiciu" hidden>💡 Arată un indiciu</button>
-    <p id="zona-indiciu" aria-live="polite"></p>
+    <section id="teorie" class="panel section-panel" hidden>
+      <h2>Teorie: cum verificăm informațiile?</h2>
+      <div class="theory-list">
+        <article><h3>1. Verifică sursa</h3><p>Identifică autorul și publicația. Caută pagina „Despre noi”, date de contact și informații despre responsabilitatea editorială.</p></article>
+        <article><h3>2. Compară informația</h3><p>Caută aceeași informație în mai multe surse independente și credibile. Nu te baza pe o singură postare distribuită pe rețelele sociale.</p></article>
+        <article><h3>3. Analizează data și contextul</h3><p>O știre veche poate fi prezentată ca fiind nouă. Verifică data publicării și contextul în care a apărut informația.</p></article>
+        <article><h3>4. Verifică imaginile</h3><p>O fotografie reală poate fi scoasă din context. Caută imaginea invers și verifică locul, data și sursa originală.</p></article>
+        <article><h3>5. Fii atent la titluri</h3><p>Titlurile exagerate, emoționale sau care promit dezvăluiri senzaționale pot urmări să atragă distribuiri. Citește articolul integral.</p></article>
+        <article><h3>6. Nu distribui în grabă</h3><p>Dacă nu poți confirma o informație, oprește distribuirea și caută dovezi suplimentare. Lipsa dovezilor nu confirmă automat o afirmație.</p></article>
+      </div>
+    </section>
 
-    <button id="start">START</button>
-    <button id="continua" hidden>Următoarea întrebare</button>
+    <section id="quiz" class="panel section-panel" hidden>
+      <h2 id="quiz-title">Alege un nivel de dificultate</h2>
+      <div id="quiz-intro">
+        <p>Selectează unul dintre cele trei niveluri pentru a începe testul.</p>
+        <div class="level-picker">
+          <button class="start-level" data-level="usor">Începător</button>
+          <button class="start-level" data-level="mediu">Mediu</button>
+          <button class="start-level" data-level="dificil">Avansat</button>
+        </div>
+      </div>
+      <div id="quiz-area" hidden>
+        <div class="quiz-meta"><span id="level-label"></span><span id="score">⭐ Scor: 0 puncte</span></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <p id="progress" class="muted"></p>
+        <h3 id="question">Întrebarea va apărea aici.</h3>
+        <div id="answers" class="answers"></div>
+        <p id="message" aria-live="polite" class="message"></p>
+        <button id="hint" class="hint-button" hidden>💡 Arată un indiciu</button>
+        <p id="hint-zone" aria-live="polite" class="hint-zone"></p>
+        <button id="next" hidden>Următoarea întrebare</button>
+      </div>
+      <div id="result-area" hidden>
+        <h3 id="result-title"></h3><p id="result-message"></p>
+        <button id="retry">Reia nivelul</button>
+        <button id="choose-level" class="secondary">Alege alt nivel</button>
+      </div>
+    </section>
+
+    <section id="clasament" class="panel section-panel" hidden>
+      <h2>Istoricul scorurilor</h2>
+      <p>Rezultatele sunt salvate în memoria locală a browserului (localStorage) pe dispozitivul folosit.</p>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Nivel</th><th>Scor</th><th>Rezultat</th></tr></thead><tbody id="history-body"></tbody></table></div>
+      <p id="empty-history" class="muted">Nu există încă rezultate. Rezolvă un test pentru a salva primul scor.</p>
+      <button id="clear-history" class="secondary">Șterge istoricul de pe acest dispozitiv</button>
+    </section>
+
+    <section id="despre" class="panel section-panel" hidden>
+      <h2>Despre InfoDetectiv</h2>
+      <p>InfoDetectiv este o aplicație educativă realizată pentru exersarea gândirii critice și a verificării informațiilor din mediul online.</p>
+      <p><strong>Tehnologii:</strong> HTML, CSS și JavaScript.</p>
+      <p><strong>Scop:</strong> să încurajeze verificarea surselor, a contextului și a dovezilor înainte de distribuirea unei informații.</p>
+      <p><strong>Autor:</strong> elev(ă) clasa a XI-a C – profil matematică-informatică intensiv informatică.</p>
+    </section>
   </main>
 
-  <footer>
-    <p>Verifică înainte să distribui!</p>
-  </footer>
+  <footer><p>Verifică înainte să distribui! · InfoDetectiv</p></footer>
 </body>
 </html>
